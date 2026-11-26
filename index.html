@@ -8,6 +8,8 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
+  <p id="status">Please complete verification...</p>
+
   <div
     class="cf-turnstile"
     data-sitekey="0x4AAAAAAGUunHOkPMkPwMn5"
@@ -16,7 +18,15 @@
 
   <script>
     function onTurnstileSuccess(token) {
-      document.body.innerText = token;
+      document.getElementById('status').innerText =
+        'Verification completed.';
+
+      if (
+        window.GymMaster &&
+        typeof window.GymMaster.postMessage === 'function'
+      ) {
+        window.GymMaster.postMessage(token);
+      }
     }
   </script>
 </body>
